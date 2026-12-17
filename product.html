@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | GlowNest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>GlowNest</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#shop">Shop</a>
+			<a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+    <section class="product-details">
+        <div>
+            <img
+                src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"
+                alt="GlowNest skincare product"
+                class="detail-image"
+            >
+        </div>
+
+        <div class="detail-info">
+            <p>GLOWNEST SKINCARE</p>
+            <h1>Glow Serum</h1>
+            <h2>₹399</h2>
+
+            <p>
+                A lightweight skincare serum for your daily skincare routine.
+                Simple care for a fresh, healthy-looking glow.
+            </p>
+
+           <button id="addToCartBtn">
+    Add to Cart
+</button>
+
+            <br><br>
+            <a href="index.html#shop">← Back to Shop</a>
+        </div>
+    </section>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    const productName = params.get("name");
+    const productPrice = params.get("price");
+
+    if (productName) {
+        document.querySelector(".detail-info h1").textContent = productName;
+    }
+
+    if (productPrice) {
+        document.querySelector(".detail-info h2").textContent = productPrice;
+    }
+	document.getElementById("addToCartBtn").addEventListener("click", () => {
+    const name = productName || "Glow Serum";
+    const price = productPrice || "₹399";
+
+    let cart = JSON.parse(localStorage.getItem("glownestCart")) || [];
+
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    localStorage.setItem("glownestCart", JSON.stringify(cart));
+
+    alert(name + " added to your cart!");
+});
+</script>
+
+</body>
+</html>

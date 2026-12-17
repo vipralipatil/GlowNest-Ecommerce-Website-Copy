@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | GlowNest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>GlowNest</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+    <section class="checkout-section">
+        <h1>Checkout</h1>
+
+        <h2>Your Order Summary</h2>
+        <div id="orderSummary"></div>
+        <h3>Total: ₹<span id="checkoutTotal">0</span></h3>
+
+        <h2>Customer Details</h2>
+
+        <form id="checkoutForm">
+            <label>Full Name</label>
+            <input type="text" id="customerName" required>
+
+            <label>Email Address</label>
+            <input type="email" id="customerEmail" required>
+
+            <label>Delivery Address</label>
+            <textarea id="customerAddress" required></textarea>
+
+            <button type="submit">Place Demo Order</button>
+        </form>
+
+        <p id="orderMessage"></p>
+
+        <br>
+        <a href="cart.html">← Back to Cart</a>
+    </section>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("glownestCart")) || [];
+
+        const summary = document.getElementById("orderSummary");
+        const totalElement = document.getElementById("checkoutTotal");
+
+        let total = 0;
+
+        if (cart.length === 0) {
+            summary.innerHTML = "<p>Your cart is empty. Please add a product first.</p>";
+            document.getElementById("checkoutForm").style.display = "none";
+        } else {
+            cart.forEach(item => {
+                const price = parseInt(item.price.replace(/[^\d]/g, "")) || 0;
+                total += price;
+
+                summary.innerHTML += `
+                    <p>${item.name} - ${item.price}</p>
+                `;
+            });
+        }
+
+        totalElement.textContent = total;
+
+        document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (cart.length === 0) return;
+
+            const name = document.getElementById("customerName").value;
+
+            document.getElementById("orderMessage").textContent =
+                "Thank you, " + name + "! Your GlowNest demo order has been placed.";
+
+            localStorage.removeItem("glownestCart");
+            cart = [];
+            this.reset();
+            this.style.display = "none";
+        });
+    </script>
+
+</body>
+</html>
